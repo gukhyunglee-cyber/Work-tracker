@@ -1374,7 +1374,7 @@ function openEdit(date){
 function updatePreview(){
   var ci=parseTimeInput(document.getElementById('edit-in').value);
   var co=parseTimeInput(document.getElementById('edit-out').value);
-  var brk=parseInt(document.getElementById('edit-break').value)||60;
+  var brk=parseInt(document.getElementById('edit-break').value);if(isNaN(brk))brk=60;
   var pb=document.getElementById('edit-preview');
   if(validTime(ci)&&validTime(co)){pb.style.display='';pb.querySelector('strong').textContent=fmtMin(calcWorked(ci,co,brk));}
   else pb.style.display='none';
@@ -1387,7 +1387,7 @@ function saveEdit(){
   var co=coRaw?parseTimeInput(coRaw):'';
   if(ci&&!validTime(ci)){alert('출근 시간 형식이 올바르지 않습니다.\n예: 0900 또는 09:00'); return;}
   if(co&&!validTime(co)){alert('퇴근 시간 형식이 올바르지 않습니다.\n예: 1800 또는 18:00'); return;}
-  var brk=parseInt(document.getElementById('edit-break').value)||60;
+  var brk=parseInt(document.getElementById('edit-break').value);if(isNaN(brk))brk=60;
   records[editDate]={checkIn:ci||undefined,checkOut:co||undefined,breakMin:brk};
   save();render();closeEdit();
 }
